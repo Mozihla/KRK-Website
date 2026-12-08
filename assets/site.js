@@ -158,6 +158,8 @@ document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click"
   if (want) document.getElementById("f-interest").value = want;
   openModal("demo");
 }));
+// The platform's sign-in page links here as /kredit/#demo, so open the form straight away.
+if (form && location.hash === "#demo") { form.hidden = false; done.hidden = true; ferr.hidden = true; openModal("demo"); }
 
 function validate(){
   let ok = true;
