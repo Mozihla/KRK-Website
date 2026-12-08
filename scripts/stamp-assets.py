@@ -8,7 +8,7 @@ import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ["/assets/site.css", "/assets/site.js", "/config.js"]
-PAGES = ["index.html", "kredit/index.html", "finance/index.html"]
+PAGES = ["index.html", "404.html", "kredit/index.html", "finance/index.html"]
 
 def stamp(path):
     return hashlib.sha1((ROOT / path.lstrip("/")).read_bytes()).hexdigest()[:8]
