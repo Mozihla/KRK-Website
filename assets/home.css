@@ -481,8 +481,13 @@ section{position:relative}
 .theme-btn:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}
 .theme-btn svg{position:absolute;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease),opacity .4s}
 .theme-btn .moon{transform:translateY(130%) rotate(-60deg);opacity:0}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){z-index:2}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:kxOut .35s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:kxIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes kxOut{to{opacity:0;transform:translateY(-12px) scale(.99)}}
+@keyframes kxIn{from{opacity:0;transform:translateY(18px)}}
+html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-theme::view-transition-new(root){z-index:2}
 html.theming *{transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s!important}
 :root[data-theme="dark"]{--bg:#0C0B11; --paper:#15131C; --mist:#110F18; --ink:#F4F2F8; --ink-2:#ABA8B6; --ink-3:#77747F; --hair:#26232F;
     --violet-08:rgba(151,71,255,.16); --card:#17151F; --glass:rgba(12,11,17,.72); --glass-2:rgba(23,21,31,.9); --on-ink:#0C0B11;
