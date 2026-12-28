@@ -26,9 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="preload" href="/fonts/NeulisAlt-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home.css?v=1">
+<link rel="stylesheet" href="/assets/home.css?v=2">
 </head>
 <body class="pre">
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
@@ -72,15 +73,17 @@
 </div>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero" id="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="spot" aria-hidden="true"></div>
     <div class="wrap">
-      <div>
-        <span class="eyebrow">krane Technologies</span>
+      <div class="copy">
+        <a class="announce" href="/kredit/#demo"><span class="nw">New</span><span>kranekredit pilot is open for lenders</span><svg class="i"><use href="#i-arrow"/></svg></a>
         <h1 id="heroTitle"><span class="w"><span>Infrastructure</span></span> <span class="w"><span>for</span></span> <span class="w"><span><em>upward</em></span></span> <span class="w"><span><em>mobility.</em></span></span></h1>
         <p class="lede">Credit, assets and reach for Africa's traders, drivers, builders and businesses. The rails that help people <span class="rot" id="rot"><b class="on">move.</b><b>grow.</b><b>rise.</b></span></p>
         <div class="ctas">
-          <a class="btn btn-purple" href="#products">Explore our products <svg class="i"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-line" href="/kredit/#demo">Request a kranekredit demo</a>
+          <a class="btn btn-purple shine" data-mag href="#products">Explore our products <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" data-mag href="/kredit/#demo">Request a kranekredit demo</a>
         </div>
         <div class="meta">
           <span><svg class="i"><use href="#i-pin"/></svg>Built from Africa, starting from Nigeria</span>
@@ -88,18 +91,32 @@
         </div>
       </div>
 
-      <div class="stage" aria-label="A kranekredit decision, a kranefinance ownership tracker and a wallet, shown as sample product screens">
-        <div class="panel dec float">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="chip" style="background:rgba(151,71,255,.16);color:#C7ABFF">kranekredit · decision</span><span class="mono" style="font-size:11px;color:#A7A4B2">Sample</span></div>
-          <div class="sig">KRK-784-R1-D1-T4</div>
-          <div class="score"><b data-count="784">0</b><small>/ 900</small></div>
-          <div class="bar"><i style="--w:81%"></i></div>
-          <div class="rec"><span>Recommended</span><span class="pill">● Approve</span></div>
-          <div class="reasons">
+      <div class="stage" id="stage" aria-label="Sample product screens: kranekredit decisions arriving, a kranefinance ownership tracker and a disbursement wallet">
+        <svg class="rails" viewBox="0 0 560 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="rl" x1="0" x2="1"><stop offset="0" stop-color="#9747FF" stop-opacity="0"/><stop offset=".5" stop-color="#9747FF" stop-opacity=".55"/><stop offset="1" stop-color="#9747FF" stop-opacity="0"/></linearGradient>
+            <radialGradient id="rd"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#C7ABFF"/><stop offset="1" stop-color="#9747FF" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path id="r1" d="M160 480 C 170 540, 230 560, 300 520"/>
+          <path id="r2" d="M300 170 C 350 170, 370 120, 420 110"/>
+          <path id="r3" d="M440 300 C 490 340, 480 380, 450 420"/>
+          <circle r="9" fill="url(#rd)"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+          <circle r="9" fill="url(#rd)"><animateMotion dur="3.8s" begin="1.2s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+          <circle r="7" fill="url(#rd)"><animateMotion dur="4.4s" begin=".6s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+        </svg>
+        <div class="panel dec float" id="dec">
+          <div class="dhd"><span class="chip" style="background:rgba(151,71,255,.16);color:#C7ABFF"><i class="live"></i>kranekredit · live decision</span><span class="mono" style="font-size:11px;color:#A7A4B2">Sample</span></div>
+          <div class="who"><b id="dWho">Amaka Obi</b><span id="dAsk">Salary advance · ₦250,000</span></div>
+          <div class="sig" id="dSig">KRK-784-R1-D1-T4</div>
+          <div class="score"><b id="dScore">0</b><small>/ 900</small></div>
+          <div class="bar"><i id="dBar" style="--w:87%"></i></div>
+          <div class="rec"><span>Recommended</span><span class="pill" id="dRec">● Approve</span></div>
+          <div class="reasons" id="dWhy">
             <div><span>01</span>Salary lands every month, 14 months running</div>
             <div><span>02</span>No facility past due on any bureau</div>
             <div><span>03</span>Debt service 22% of income</div>
           </div>
+          <div class="dots" id="dDots"><i class="on"></i><i></i><i></i><i></i></div>
         </div>
         <div class="panel light ev float d2" style="--p:.62">
           <div style="display:flex;align-items:center;gap:16px">
@@ -112,16 +129,24 @@
             <div class="row"><span>Days to ownership</span><b>212</b></div>
           </div>
         </div>
-        <div class="wcard float d3">
+        <div class="wcard float d3" id="wcard">
           <img class="mk" src="/img/krane-mark-white.png" alt="">
+          <i class="sheen"></i>
           <div class="top"><span class="chip">Disbursement</span><span class="chip mono">•••• 9193</span></div>
-          <div class="bal"><small>Available</small><b>₦103,830,750<span>.00</span></b></div>
+          <div class="bal"><small>Available</small><b id="wBal">₦103,830,750<span>.00</span></b><em class="delta" id="wDelta"></em></div>
         </div>
-        <div class="toast">
-          <span class="dot"><svg class="i"><use href="#i-check"/></svg></span>
-          <span><b>Loan disbursed</b><span style="color:#5B5A60">₦450,000 to Amaka O. · 38 sec</span></span>
+        <div class="toast" id="toast">
+          <span class="dot" id="tIc"><svg class="i"><use href="#i-check"/></svg></span>
+          <span><b id="tT">Loan disbursed</b><span id="tS" style="color:#5B5A60">₦250,000 to Amaka O. · 38 sec</span></span>
         </div>
       </div>
+    </div>
+    <div class="wrap hero-foot">
+      <span class="lv"><i></i>Sample activity</span>
+      <span><b id="liveN">1,284</b> decisions explained today</span>
+      <span class="sep"></span>
+      <span><b id="liveM">₦412.6m</b> sized to what people can carry</span>
+      <a class="cue" href="#how-it-works" aria-label="Scroll to the next section"><span></span></a>
     </div>
   </section>
 
@@ -259,6 +284,11 @@
           <span class="eyebrow">Company</span>
           <div class="big">The rails for Africa's real economy.</div>
           <p class="muted" style="margin-top:16px">krane was founded in Lagos by product and engineering leaders from Nigeria's leading fintechs and banks. We're building the layer between Africa's real economy and its capital, with advisors from leading Nigerian banks, fintechs and investors.</p>
+          <div class="facts">
+            <div><b>Lagos</b><span>Where we started</span></div>
+            <div><b data-count="4">0</b><span>Products, one data layer</span></div>
+            <div><b>T0–T5</b><span>Tiers, so thin files still count</span></div>
+          </div>
         </div>
         <div class="tile dark rv" style="--i:1" id="careers">
           <span class="eyebrow" style="color:#C7ABFF">Careers</span>
@@ -302,6 +332,6 @@
 </footer>
 
 <script src="/config.js?v=1"></script>
-<script src="/assets/home.js?v=1" defer></script>
+<script src="/assets/home.js?v=2" defer></script>
 </body>
 </html>

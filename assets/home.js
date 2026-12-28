@@ -16,6 +16,7 @@
     $$('#heroTitle .w>span').forEach((s, i) => { s.style.transitionDelay = `${120 + i * 90}ms`; });
     $$('.stage>*').forEach((el, i) => { el.style.transitionDelay = `${350 + i * 140}ms`; });
     $$('.stage [data-count]').forEach((el) => count(el, 1600, 500));
+    startDecisions();
   }, 60));
 
   // Header: glass after scrolling
@@ -57,7 +58,30 @@
       io.unobserve(en.target);
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-  $$('.rv, .tile, .flow').forEach((el) => io.observe(el));
+  // Split headings into words that rise in
+  const splitWords = (el) => {
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((t) => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const i = document.createElement('span'); i.textContent = t; w.appendChild(i); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR' && !n.classList.contains('w')) {
+        const w = document.createElement('span'); w.className = 'w'; n.replaceWith(w);
+        const i = document.createElement('span'); i.appendChild(n); w.appendChild(i);
+      }
+    });
+    walk(el); el.classList.add('split');
+    $$('.w>span', el).forEach((s, k) => { s.style.transitionDelay = `${k * 55}ms`; });
+  };
+  $$('.h2, .cta h2, .co .big').forEach(splitWords);
+  const word = $('.foot .word');
+  if (word) { word.innerHTML = [...word.textContent].map((c, k) => c === ' ' ? ' ' : `<span class="ch" style="transition-delay:${k * 28}ms">${c}</span>`).join(''); }
+  $$('.rv, .tile, .flow, .split, .foot .word').forEach((el) => io.observe(el));
 
   // Rotating word
   const words = $$('#rot b'); let wi = 0;
@@ -133,5 +157,143 @@
     stage.addEventListener('pointerleave', () => { stage.style.transform = ''; });
     stage.style.transition = 'transform .8s cubic-bezier(.16,1,.3,1)';
     stage.style.transformStyle = 'preserve-3d';
+  }
+
+  // Live decisions in the hero (sample people, cycled)
+  const D = [
+    { who: 'Amaka Obi', ask: 'Salary advance · ₦250,000', sig: 'KRK-784-R1-D1-T4', score: 784, rec: ['Approve', ''],
+      why: ['Salary lands every month, 14 months running', 'No facility past due on any bureau', 'Debt service 22% of income'],
+      toast: ['Loan disbursed', '₦250,000 to Amaka O. · 38 sec', ''], d: -250000 },
+    { who: 'Adire Studio Ltd', ask: 'Working capital · ₦8,000,000', sig: 'KRK-B-741-R2-D1-T3', score: 741, rec: ['Approve', ''],
+      why: ['Card and POS inflows up 18% in six months', 'Both directors clean on every bureau', 'Cash buffer covers 2.4 repayments'],
+      toast: ['Offer accepted', 'Adire Studio Ltd · ₦8,000,000 over 12 months', 'in'], d: -8000000 },
+    { who: 'Tobi Lawal', ask: 'Personal loan · ₦1,500,000', sig: 'KRK-662-R3-D2-T3', score: 662, rec: ['Refer', 'rf'],
+      why: ['Steady income, two months short of history', 'One facility 30 days late last year', '₦900,000 fits what he can carry'],
+      toast: ['Sent for review', 'Tobi L. · analyst assigned · 2 min', 'rf'], d: 0 },
+    { who: 'Musa Bello', ask: 'Electric tricycle · kranefinance', sig: 'KRK-708-R1-D1-T2', score: 708, rec: ['Approve', ''],
+      why: ['Ride earnings ₦61,750 a week, 9 months', 'Battery swaps logged every day', 'Thin bureau file, strong cash flow'],
+      toast: ['Repayment received', '₦9,500 from Musa B. · on time', ''], d: 9500 },
+  ];
+  const dec = $('#dec'), dScore = $('#dScore'), dBar = $('#dBar'), dRec = $('#dRec'), dWhy = $('#dWhy'), dSig = $('#dSig');
+  const dots = $$('#dDots i'), toast = $('#toast'), wBal = $('#wBal'), wDelta = $('#wDelta');
+  let bal = 103830750, cur = 0, curScore = 0;
+  const naira = (n) => '₦' + Math.round(n).toLocaleString('en-NG');
+  const tween = (from, to, dur, fn) => {
+    if (reduce) { fn(to); return; }
+    const t0 = performance.now(), e = (t) => 1 - Math.pow(1 - t, 4);
+    const tick = (now) => { const t = Math.min(1, (now - t0) / dur); fn(from + (to - from) * e(t)); if (t < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const scramble = (el, text) => {
+    if (reduce) { el.textContent = text; return; }
+    const pool = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'; let f = 0;
+    const id = setInterval(() => {
+      f++;
+      el.textContent = [...text].map((c, k) => (c === '-' || k < f * 1.4) ? c : pool[(Math.random() * pool.length) | 0]).join('');
+      if (f * 1.4 >= text.length) { clearInterval(id); el.textContent = text; }
+    }, 34);
+  };
+  function show(i, first) {
+    const x = D[i];
+    dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); d.style.setProperty('--dur', '4.6s'); });
+    if (dots[i]) { dots[i].classList.remove('on'); void dots[i].offsetWidth; dots[i].classList.add('on'); }
+    dec.classList.add('swap'); dWhy.classList.add('swap');
+    setTimeout(() => {
+      $('#dWho').textContent = x.who; $('#dAsk').textContent = x.ask;
+      dec.classList.remove('swap');
+      scramble(dSig, x.sig);
+      tween(curScore, x.score, first ? 1600 : 1100, (v) => { dScore.textContent = Math.round(v); }); curScore = x.score;
+      dBar.style.width = (x.score / 900 * 100).toFixed(1) + '%';
+      dRec.className = 'pill ' + x.rec[1]; dRec.textContent = '● ' + x.rec[0];
+      dWhy.innerHTML = x.why.map((w, k) => `<div style="transition-delay:${k * 90}ms"><span>0${k + 1}</span>${w}</div>`).join('');
+      void dWhy.offsetWidth; dWhy.classList.remove('swap');
+    }, first ? 0 : 380);
+    // toast and wallet follow the decision
+    setTimeout(() => {
+      toast.classList.add('out');
+      setTimeout(() => {
+        $('#tT').textContent = x.toast[0]; $('#tS').textContent = x.toast[1];
+        $('#tIc').className = 'dot ' + x.toast[2];
+        toast.classList.remove('out');
+        if (x.d) {
+          const from = bal; bal += x.d;
+          wDelta.textContent = (x.d > 0 ? '+' : '−') + naira(Math.abs(x.d));
+          wDelta.className = 'delta show ' + (x.d > 0 ? 'up' : 'dn');
+          tween(from, bal, 1400, (v) => { wBal.innerHTML = naira(v) + '<span>.00</span>'; });
+          setTimeout(() => wDelta.classList.remove('show'), 2600);
+        }
+      }, 420);
+    }, first ? 2200 : 700);
+  }
+  function startDecisions() {
+    if (!dec) return;
+    show(0, true);
+    if (reduce) return;
+    setInterval(() => {
+      if (document.hidden) return;
+      cur = (cur + 1) % D.length; show(cur, false);
+    }, 4600);
+  }
+
+  // Sample activity counters in the hero foot
+  let n = 1284, m = 412.6;
+  if (!reduce) setInterval(() => {
+    if (document.hidden) return;
+    n += 1 + ((Math.random() * 3) | 0); m += Math.random() * 1.8;
+    $('#liveN').textContent = n.toLocaleString('en-NG'); $('#liveM').textContent = '₦' + m.toFixed(1) + 'm';
+  }, 2200);
+
+  // Scroll progress and hero scroll depth
+  const prog = $('#prog'), hero = $('#hero');
+  const onS = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (!reduce && innerWidth > 1080) hero.style.setProperty('--sp', Math.min(1, scrollY / innerHeight).toFixed(3));
+  };
+  addEventListener('scroll', onS, { passive: true }); onS();
+
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    // Cursor spotlight on the hero grid
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', `${e.clientX - r.left}px`); hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+    // Spotlight on tiles and principle cards
+    $$('.tile, .pr').forEach((t) => t.addEventListener('pointermove', (e) => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--mx', `${e.clientX - r.left}px`); t.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+    // Magnetic buttons
+    $$('[data-mag]').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+  }
+
+  // kranekredit tile: new decisions keep arriving
+  const feed = $('#tKredit .feed');
+  if (feed && !reduce) {
+    const pool = [
+      ['IO', 'Ifeoma Okafor', 'Salary advance · ₦180,000', 'KRK-802', 'Approve', 'ok'],
+      ['BK', 'Bayo Kareem', 'Asset finance · ₦3,200,000', 'KRK-689', 'Refer', 'rf'],
+      ['NS', 'Nkem Stores', 'Inventory loan · ₦2,500,000', 'KRK-B-756', 'Approve', 'ok'],
+      ['CU', 'Chidi Umeh', 'Personal loan · ₦750,000', 'KRK-731', 'Approve', 'ok'],
+      ['HA', 'Hauwa Abdullahi', 'Salary advance · ₦300,000', 'KRK-517', 'Decline', 'no'],
+      ['ZL', 'Zenpack Logistics', 'Working capital · ₦12,000,000', 'KRK-B-712', 'Approve', 'ok'],
+    ];
+    let pi = 0;
+    const row = ([av, nm, ask, sg, rec, cl]) => `<div class="r enter"><span class="av">${av}</span><div>${nm}<small>${ask}</small></div><span class="s ${cl}">${sg}<em>${rec}</em></span></div>`;
+    new IntersectionObserver((e, o) => {
+      if (!e[0].isIntersecting) return; o.disconnect();
+      setTimeout(() => setInterval(() => {
+        if (document.hidden) return;
+        const rows = $$('.r', feed); const last = rows[rows.length - 1];
+        last.classList.add('leave');
+        setTimeout(() => { last.remove(); feed.insertAdjacentHTML('afterbegin', row(pool[pi])); pi = (pi + 1) % pool.length; }, 450);
+      }, 3200), 2400);
+    }, { threshold: 0.3 }).observe(feed);
   }
 })();
