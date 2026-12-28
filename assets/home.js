@@ -296,4 +296,23 @@
       }, 3200), 2400);
     }, { threshold: 0.3 }).observe(feed);
   }
+
+  // Light and dark mode: follows the device until the visitor chooses, then remembers the choice
+  const root = document.documentElement, tb = $('#themeBtn'), mq = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+  const label = () => { tb.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); };
+  label(); mq.addEventListener('change', label);
+  tb.addEventListener('click', (e) => {
+    const next = isDark() ? 'light' : 'dark';
+    const apply = () => { root.dataset.theme = next; try { localStorage.setItem('kk-theme', next); } catch {} label(); };
+    if (reduce || !document.startViewTransition) {
+      root.classList.add('theming'); apply(); setTimeout(() => root.classList.remove('theming'), 450); return;
+    }
+    const r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => {
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' });
+    });
+  });
 })();
