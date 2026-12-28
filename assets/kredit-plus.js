@@ -78,7 +78,6 @@
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
     const t = en.target; t.classList.add('in'); io.unobserve(t);
-    if (t.classList.contains('stat')) countUp($('.stat__n', t));
     if (t.classList.contains('tablewrap') && !t.closest('.panel')) {
       $$('tbody tr', t).forEach((tr, k) => {
         tr.style.transitionDelay = `${k * 110}ms`;
