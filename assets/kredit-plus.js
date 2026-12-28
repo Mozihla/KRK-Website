@@ -28,7 +28,7 @@
   if (!reduce) { $$('.hero h1, .sec-head h2, .final__panel h2, .faq h2, .bridge').forEach(split); }
 
   /* ---------- Hero backdrop and intro ---------- */
-  const hero = $('.hero');
+  const hero = $('.hero') || $('.f-hero');
   if (hero && !$('.kx-bg', hero)) hero.insertAdjacentHTML('afterbegin', '<div class="kx-bg" aria-hidden="true"><div class="au"><i></i><i></i><i></i></div><div class="grid"></div><div class="spot"></div></div>');
   document.body.insertAdjacentHTML('afterbegin', '<div class="kx-prog" aria-hidden="true"><i></i></div>');
   requestAnimationFrame(() => setTimeout(() => {

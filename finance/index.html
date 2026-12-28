@@ -34,6 +34,9 @@ img{max-width:100%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=84b66436">
+<link rel="stylesheet" href="/assets/kredit-plus.css?v=5">
+<link rel="stylesheet" href="/assets/art.css?v=1">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("kx");setTimeout(function(){if(!document.documentElement.classList.contains("go"))document.documentElement.classList.remove("kx")},4000)}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -119,6 +122,9 @@ img{max-width:100%}
         <div class="hero__note"><span>We buy it. You own it.</span><span>Built from Africa, starting from Nigeria</span><span>Zero fuel. Zero tailpipe.</span></div>
       </div>
       <div class="hero__vis reveal" style="animation-delay:.12s">
+        <figure class="art vis-art"><img src="/img/art/rider.webp" alt="Illustration of a dispatch rider on an electric motorcycle in Lagos" width="1536" height="1024" fetchpriority="high" style="object-position:30% 50%"></figure>
+        <span class="fchip d1 vis-chip1"><span class="ic o">⚡</span><span><b>Battery swapped</b><small>Yaba hub · 3 min</small></span></span>
+        <span class="fchip d2 vis-chip2"><span class="ic g">₦</span><span><b>₦9,500 paid today</b><small>Week 48 of 78 · Sample</small></span></span>
         <article class="own" aria-label="Sample kranefinance ownership plan">
           <div class="own__flap" aria-hidden="true"></div>
           <div class="own__top"><span>Ownership plan · Tunde A.</span><span class="sample">Sample</span></div>
@@ -293,6 +299,7 @@ img{max-width:100%}
   </section>
 
   <section class="band" id="f-energy" aria-labelledby="f-energy-h">
+    <div class="band-art" aria-hidden="true"><img src="/img/art/hub.webp" alt="" loading="lazy"></div>
     <div class="wrap net">
       <div class="dev__copy">
         <p class="eyebrow">Energy network</p>
@@ -350,12 +357,17 @@ img{max-width:100%}
         <p class="lead">Built with a global perspective. Built from Africa, starting from Nigeria.</p>
       </div>
       <div class="built">
-        <div><h3>Ride-hailing drivers</h3><p>Drivers on Uber, Bolt, inDrive and other platforms who want to own their car.</p></div>
-        <div><h3>Dispatch and keke riders</h3><p>Riders moving parcels, food and passengers across the city every day.</p></div>
-        <div><h3>Cooperatives and unions</h3><p>Associations that want to move their members into ownership, together.</p></div>
-        <div><h3>Fleets and logistics firms</h3><p>Operators replacing fuel fleets with electric vehicles at scale.</p></div>
+        <div><span class="bimg"><img src="/img/art/evcar.webp" alt="Illustration of a ride-hailing driver in an electric car" loading="lazy" style="object-position:60% 50%"></span><h3>Ride-hailing drivers</h3><p>Drivers on Uber, Bolt, inDrive and other platforms who want to own their car.</p></div>
+        <div><span class="bimg"><img src="/img/art/driver.webp" alt="Illustration of a tricycle driver with his electric three-wheeler" loading="lazy" style="object-position:60% 40%"></span><h3>Dispatch and keke riders</h3><p>Riders moving parcels, food and passengers across the city every day.</p></div>
+        <div><span class="bimg"><img src="/img/art/coop.webp" alt="Illustration of a drivers cooperative meeting" loading="lazy"></span><h3>Cooperatives and unions</h3><p>Associations that want to move their members into ownership, together.</p></div>
+        <div><span class="bimg"><img src="/img/art/fleet.webp" alt="Illustration of a fleet of violet electric tricycles" loading="lazy"></span><h3>Fleets and logistics firms</h3><p>Operators replacing fuel fleets with electric vehicles at scale.</p></div>
       </div>
-      <div class="people">
+      <div class="ppl-art" style="margin-top:72px">
+        <figure class="art"><img src="/img/art/hub.webp" alt="Illustration of a battery swap and charging hub at night" loading="lazy" style="object-position:55% 50%"><span class="art-note">Energy companies</span></figure>
+        <figure class="art"><img src="/img/art/fleet.webp" alt="Illustration of electric tricycles on a Lagos street" loading="lazy" style="object-position:35% 50%"><span class="art-note">Manufacturers and dealers</span></figure>
+        <figure class="art"><img src="/img/art/skyline.webp" alt="Illustration of the Lagos skyline at dusk" loading="lazy"><span class="art-note">Lenders and investors</span></figure>
+      </div>
+      <div class="people" style="margin-top:0">
         <h3>Partners who make the network work.</h3>
         <ul>
           <li><strong>Energy companies</strong><span>Power and sites for swap and charge hubs.</span></li>
@@ -560,5 +572,8 @@ img{max-width:100%}
 <script src="/config.js?v=a6017bf8"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="/assets/site.js?v=fd2beb26"></script>
+<script src="/assets/kredit-plus.js?v=3"></script>
+<script src="/assets/numbers.js?v=1"></script>
+<script src="/assets/art.js?v=1"></script>
 </body>
 </html>

@@ -34,7 +34,8 @@ img{max-width:100%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=84b66436">
-<link rel="stylesheet" href="/assets/kredit-plus.css?v=3">
+<link rel="stylesheet" href="/assets/kredit-plus.css?v=5">
+<link rel="stylesheet" href="/assets/art.css?v=1">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("kx");setTimeout(function(){if(!document.documentElement.classList.contains("go"))document.documentElement.classList.remove("kx")},4000)}</script>
 </head>
 <body>
@@ -127,6 +128,9 @@ img{max-width:100%}
       </div>
 
       <div class="hero__vis reveal" style="animation-delay:.12s">
+        <figure class="art vis-art"><img src="/img/art/lenders.webp" alt="Illustration of a credit team in Lagos reviewing a decision on a laptop" width="1536" height="1024" fetchpriority="high"></figure>
+        <span class="fchip d1 vis-chip1"><span class="ic">≡</span><span><b>412 lines decoded</b><small>GTBank statement · 12 months</small></span></span>
+        <span class="fchip d2 vis-chip2"><span class="ic g">✓</span><span><b>Decision in 41 s</b><small>From consent · Sample</small></span></span>
         <article class="dcard" aria-label="Sample kranekredit decision">
           <div class="dcard__flap" aria-hidden="true"></div>
           <div class="dcard__top"><span>Decision · Adaeze O.</span><span class="sample">Sample</span></div>
@@ -386,12 +390,17 @@ img{max-width:100%}
         <p class="lead">Designed for FirstCentral, CRC, Paystack, Flutterwave and Nigeria's major banks and digital banks.</p>
       </div>
       <div class="built">
-        <div><h3>Digital lenders</h3><p>Fast, accurate decisions at scale, inside your existing flow.</p></div>
-        <div><h3>Microfinance banks</h3><p>Reach traders, artisans and small businesses with confidence.</p></div>
-        <div><h3>BNPL and asset finance</h3><p>Price risk at checkout or on the road, in minutes.</p></div>
-        <div><h3>Banks</h3><p>Extend credit beyond the salaried few, with reasons on record.</p></div>
+        <div><span class="bimg"><img src="/img/art/commuter.webp" alt="Illustration of a young woman checking her phone at a bus stop" loading="lazy" style="object-position:50% 25%"></span><h3>Digital lenders</h3><p>Fast, accurate decisions at scale, inside your existing flow.</p></div>
+        <div><span class="bimg"><img src="/img/art/pos.webp" alt="Illustration of a POS agent at her kiosk" loading="lazy" style="object-position:50% 30%"></span><h3>Microfinance banks</h3><p>Reach traders, artisans and small businesses with confidence.</p></div>
+        <div><span class="bimg"><img src="/img/art/rider.webp" alt="Illustration of a dispatch rider on an electric motorcycle" loading="lazy" style="object-position:35% 50%"></span><h3>BNPL and asset finance</h3><p>Price risk at checkout or on the road, in minutes.</p></div>
+        <div><span class="bimg"><img src="/img/art/founder.webp" alt="Illustration of a fashion founder packing orders" loading="lazy" style="object-position:30% 50%"></span><h3>Banks</h3><p>Extend credit beyond the salaried few, with reasons on record.</p></div>
       </div>
-      <div class="people">
+      <div class="ppl-art" style="margin-top:72px">
+        <figure class="art"><img src="/img/art/evcar.webp" alt="Illustration of a ride-hailing driver checking his earnings" loading="lazy" style="object-position:62% 50%"><span class="art-note">Gig workers</span></figure>
+        <figure class="art"><img src="/img/art/trader.webp" alt="Illustration of a fabric trader at her stall" loading="lazy" style="object-position:45% 40%"><span class="art-note">Traders</span></figure>
+        <figure class="art"><img src="/img/art/tailor.webp" alt="Illustration of a tailor reading his phone in his workshop" loading="lazy"><span class="art-note">First-time borrowers</span></figure>
+      </div>
+      <div class="people" style="margin-top:0">
         <h3>Designed for the Nigerians banks and traditional institutions overlook.</h3>
         <ul>
           <li><strong>Gig workers and creators</strong><span>Real, patterned income becomes scoreable.</span></li>
@@ -404,6 +413,7 @@ img{max-width:100%}
 
   <!-- DEVELOPERS -->
   <section class="band" id="developers" aria-labelledby="dev-h">
+    <div class="band-art" aria-hidden="true"><img src="/img/art/skyline.webp" alt="" loading="lazy"></div>
     <div class="wrap dev">
       <div class="dev__copy">
         <p class="eyebrow">For developers</p>
@@ -672,7 +682,8 @@ curl https://api.krane.finance/v1/decisions \
 <script src="/config.js?v=a6017bf8"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="/assets/site.js?v=fd2beb26"></script>
-<script src="/assets/kredit-plus.js?v=2"></script>
+<script src="/assets/kredit-plus.js?v=3"></script>
 <script src="/assets/numbers.js?v=1"></script>
+<script src="/assets/art.js?v=1"></script>
 </body>
 </html>
