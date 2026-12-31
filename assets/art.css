@@ -68,3 +68,18 @@
   .kxa .art,.kxa .fchip,.kxa .pc{clip-path:none!important;opacity:1!important;transform:none!important}
   .fchip{animation:none!important}
 }
+
+/* photo focal points */
+img[src$="/art/trader.webp"]{object-position:52% 35%}
+img[src$="/art/driver.webp"]{object-position:52% 30%}
+img[src$="/art/tailor.webp"]{object-position:50% 30%}
+img[src$="/art/pos.webp"]{object-position:45% 30%}
+img[src$="/art/founder.webp"]{object-position:55% 30%}
+img[src$="/art/commuter.webp"]{object-position:45% 30%}
+img[src$="/art/rider.webp"]{object-position:52% 25%}
+img[src$="/art/evcar.webp"]{object-position:35% 35%}
+img[src$="/art/coop.webp"]{object-position:50% 40%}
+img[src$="/art/hub.webp"]{object-position:45% 50%}
+img[src$="/art/lenders.webp"]{object-position:40% 40%}
+img[src$="/art/fleet.webp"]{object-position:35% 55%}
+.art{background:#2A2533}

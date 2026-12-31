@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="preload" href="/fonts/NeulisAlt-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home.css?v=6">
-<link rel="stylesheet" href="/assets/art.css?v=1">
+<link rel="stylesheet" href="/assets/art.css?v=2">
 </head>
 <body class="pre">
 <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -65,10 +65,13 @@
       <button class="menu-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
     </div>
     <div class="mega" id="mega" role="menu">
-      <a href="/kredit/" role="menuitem"><span class="mk" style="background:#5806C3">K</span><span><b>kranekredit <em class="tag">Pilot open</em></b><span>Credit decisioning infrastructure for lenders. One explained decision from statements, bureaus and real-world signals.</span></span></a>
-      <a href="/finance/" role="menuitem"><span class="mk" style="background:#141317">F</span><span><b>kranefinance <em class="tag live">Live</em></b><span>Electric vehicle finance with swap, charge and care. Daily earnings become ownership.</span></span></a>
-      <a href="#products" role="menuitem"><span class="mk" style="background:#E97000">A</span><span><b>kranead <em class="tag soon">Soon</em></b><span>Advertising on moving vehicles, connected to the drivers who carry it.</span></span></a>
-      <a href="#products" role="menuitem"><span class="mk" style="background:#1F9D63">G</span><span><b>getkrane <em class="tag soon">Soon</em></b><span>One app to see, build and use your financial standing.</span></span></a>
+      <div class="mhd">krane products</div>
+      <a class="mrow cur" href="/" role="menuitem" style="--bar:#5806C3"><span class="mtx"><img class="th-l" src="/img/krane-lockup-ink.png" alt="krane"><img class="th-d" src="/img/krane-lockup-white.png" alt=""><span>The house behind the products. Infrastructure for upward mobility.</span></span><span class="mb here">You are here</span></a>
+      <a class="mrow" href="/kredit/" role="menuitem" style="--bar:#9747FF"><span class="mtx"><img class="th-l" src="/img/kranekredit-lockup-ink.png" alt="kranekredit"><img class="th-d" src="/img/kranekredit-lockup-white.png" alt=""><span>Credit decisioning infrastructure for lenders.</span></span><span class="mb">Pilot open</span></a>
+      <a class="mrow" href="/finance/" role="menuitem" style="--bar:#E97000"><span class="mtx"><img class="th-l" src="/img/kranefinance-lockup-ink.png" alt="kranefinance"><img class="th-d" src="/img/kranefinance-lockup-white.png" alt=""><span>Electric vehicle finance, with swap, charge and care.</span></span><span class="mb">Live</span></a>
+      <a class="mrow soon" href="#products" role="menuitem" style="--bar:#D9918A"><span class="mtx"><img class="th-l" src="/img/kranead-lockup-ink.png" alt="kranead"><img class="th-d" src="/img/kranead-lockup-white.png" alt=""><span>Advertising on moving vehicles.</span></span><span class="mb">Coming soon</span></a>
+      <a class="mrow soon" href="#products" role="menuitem" style="--bar:#E8D38E"><span class="mtx"><img class="th-l" src="/img/getkrane-lockup-ink.png" alt="getkrane"><img class="th-d" src="/img/getkrane-lockup-white.png" alt=""><span>One app for your financial standing.</span></span><span class="mb">Coming soon</span></a>
+      <a class="mft" href="/kredit/#demo" role="menuitem">Request a kranekredit demo <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </header>
@@ -95,8 +98,8 @@
         </div>
       </div>
 
-      <div class="stage" id="stage" aria-label="Illustration of a Lagos trader with sample kranekredit decisions and a disbursement wallet">
-        <figure class="art hero-art"><img src="/img/art/trader.webp" alt="Illustration of a fabric trader at her market stall in Lagos, smiling at her phone" width="1536" height="1024" fetchpriority="high"></figure>
+      <div class="stage" id="stage" aria-label="Photo of a Lagos trader with sample kranekredit decisions and a disbursement wallet">
+        <figure class="art hero-art"><img src="/img/art/trader.webp" alt="Photo of a fabric trader at her market stall in Lagos, smiling at her phone" width="1536" height="1024" fetchpriority="high"></figure>
         <div class="panel dec float" id="dec">
           <div class="dhd"><span class="chip" style="background:rgba(151,71,255,.16);color:#C7ABFF"><i class="live"></i>kranekredit · live decision</span><span class="mono" style="font-size:11px;color:#A7A4B2">Sample</span></div>
           <div class="who"><b id="dWho">Amaka Obi</b><span id="dAsk">Salary advance · ₦250,000</span></div>
@@ -158,13 +161,13 @@
     </div>
     <div class="people-car">
       <div class="pc-track">
-        <a class="pc" href="/kredit/"><img src="/img/art/trader.webp" alt="Illustration of a fabric trader at her stall" loading="lazy"><span class="fchip"><span class="ic g">₦</span><span><b>+₦132,400</b><small>Market sales · this week</small></span></span><span class="pcw"><em>Traders</em><b>Credit sized to how sales actually flow.</b></span></a>
-        <a class="pc" href="/finance/"><img src="/img/art/driver.webp" alt="Illustration of a tricycle driver at a battery-swap station" loading="lazy" style="object-position:62% 50%"><span class="fchip"><span class="ic">62%</span><span><b>62% owned</b><small>Electric tricycle</small></span></span><span class="pcw"><em>Drivers</em><b>Daily earnings become ownership.</b></span></a>
-        <a class="pc" href="/kredit/"><img src="/img/art/tailor.webp" alt="Illustration of a tailor in his workshop reading his phone" loading="lazy"><span class="fchip"><span class="ic g">₦</span><span><b>+₦85,000</b><small>Payment in · OPay</small></span></span><span class="pcw"><em>Artisans</em><b>No payslip. Still a fair answer.</b></span></a>
-        <a class="pc" href="/kredit/"><img src="/img/art/pos.webp" alt="Illustration of a POS agent at her roadside kiosk" loading="lazy"><span class="fchip"><span class="ic o">POS</span><span><b>+₦48,200</b><small>POS settlement · Ikeja</small></span></span><span class="pcw"><em>Agents</em><b>Every settlement builds standing.</b></span></a>
-        <a class="pc" href="/kredit/"><img src="/img/art/founder.webp" alt="Illustration of a fashion founder packing orders" loading="lazy" style="object-position:30% 50%"><span class="fchip"><span class="ic">B</span><span><b>KRK-B-741 · Approve</b><small>Working capital</small></span></span><span class="pcw"><em>Founders</em><b>Working capital sized to real orders.</b></span></a>
-        <a class="pc" href="#products"><img src="/img/art/commuter.webp" alt="Illustration of a young woman at a Lagos bus stop checking her phone" loading="lazy"><span class="fchip"><span class="ic">↑</span><span><b>Standing: rising</b><small>+3 on-time payments</small></span></span><span class="pcw"><em>Everyone</em><b>Your standing, in your pocket.</b></span></a>
-        <a class="pc" href="/finance/"><img src="/img/art/rider.webp" alt="Illustration of a dispatch rider on an electric motorcycle" loading="lazy" style="object-position:30% 50%"><span class="fchip"><span class="ic o">⚡</span><span><b>Swap in 3 min</b><small>Battery hub · Yaba</small></span></span><span class="pcw"><em>Riders</em><b>Zero fuel. More trips a day.</b></span></a>
+        <a class="pc" href="/kredit/"><img src="/img/art/trader.webp" alt="Photo of a fabric trader at her stall" loading="lazy"><span class="fchip"><span class="ic g">₦</span><span><b>+₦132,400</b><small>Market sales · this week</small></span></span><span class="pcw"><em>Traders</em><b>Credit sized to how sales actually flow.</b></span></a>
+        <a class="pc" href="/finance/"><img src="/img/art/driver.webp" alt="Photo of a tricycle driver at a battery-swap station" loading="lazy"><span class="fchip"><span class="ic">62%</span><span><b>62% owned</b><small>Electric tricycle</small></span></span><span class="pcw"><em>Drivers</em><b>Daily earnings become ownership.</b></span></a>
+        <a class="pc" href="/kredit/"><img src="/img/art/tailor.webp" alt="Photo of a tailor in his workshop reading his phone" loading="lazy"><span class="fchip"><span class="ic g">₦</span><span><b>+₦85,000</b><small>Payment in · OPay</small></span></span><span class="pcw"><em>Artisans</em><b>No payslip. Still a fair answer.</b></span></a>
+        <a class="pc" href="/kredit/"><img src="/img/art/pos.webp" alt="Photo of a POS agent at her roadside kiosk" loading="lazy"><span class="fchip"><span class="ic o">POS</span><span><b>+₦48,200</b><small>POS settlement · Ikeja</small></span></span><span class="pcw"><em>Agents</em><b>Every settlement builds standing.</b></span></a>
+        <a class="pc" href="/kredit/"><img src="/img/art/founder.webp" alt="Photo of a fashion founder packing orders" loading="lazy"><span class="fchip"><span class="ic">B</span><span><b>KRK-B-741 · Approve</b><small>Working capital</small></span></span><span class="pcw"><em>Founders</em><b>Working capital sized to real orders.</b></span></a>
+        <a class="pc" href="#products"><img src="/img/art/commuter.webp" alt="Photo of a young woman at a Lagos bus stop checking her phone" loading="lazy"><span class="fchip"><span class="ic">↑</span><span><b>Standing: rising</b><small>+3 on-time payments</small></span></span><span class="pcw"><em>Everyone</em><b>Your standing, in your pocket.</b></span></a>
+        <a class="pc" href="/finance/"><img src="/img/art/rider.webp" alt="Photo of a dispatch rider on an electric motorcycle" loading="lazy"><span class="fchip"><span class="ic o">⚡</span><span><b>Swap in 3 min</b><small>Battery hub · Yaba</small></span></span><span class="pcw"><em>Riders</em><b>Zero fuel. More trips a day.</b></span></a>
       </div>
     </div>
   </section>
@@ -192,7 +195,7 @@
           <span class="mk"><img class="th-l" src="/img/kranefinance-lockup-ink.png" alt="kranefinance"><img class="th-d" src="/img/kranefinance-lockup-white.png" alt=""><em class="tag live">Live</em></span>
           <h3>Daily earnings become ownership.</h3>
           <p class="muted">Electric vehicle finance with battery swap, charging and maintenance built in. No payslip, no collateral.</p>
-          <figure class="art t-art"><img src="/img/art/driver.webp" alt="Illustration of a tricycle driver leaning on his electric three-wheeler" loading="lazy" style="object-position:60% 40%"></figure>
+          <figure class="art t-art"><img src="/img/art/driver.webp" alt="Photo of a tricycle driver leaning on his electric three-wheeler" loading="lazy"></figure>
           <div class="mock own own-over">
             <div class="hd"><span>Path to ownership</span><span class="mono">Sample</span></div>
             <div class="big">62% owned</div>
@@ -209,7 +212,7 @@
           <span class="mk"><img class="th-l" src="/img/kranead-lockup-ink.png" alt="kranead"><img class="th-d" src="/img/kranead-lockup-white.png" alt=""><em class="tag soon">Coming soon</em></span>
           <h3>Advertising that moves with the city.</h3>
           <p class="muted">Ads on the vehicles krane finances, paid to the drivers who carry them.</p>
-          <div class="ad-stage"><figure class="art t-art2"><img src="/img/art/fleet.webp" alt="Illustration of violet electric tricycles on a busy Lagos street" loading="lazy"></figure>
+          <div class="ad-stage"><figure class="art t-art2"><img src="/img/art/fleet.webp" alt="Photo of violet electric tricycles on a busy Lagos street" loading="lazy"></figure>
             <span class="fchip d1" style="left:16px;bottom:16px"><span class="ic">◎</span><span><b>Route live</b><small>Lekki → Yaba · Sample</small></span></span>
           </div>
         </div>
@@ -217,7 +220,7 @@
           <span class="mk"><img class="th-l" src="/img/getkrane-lockup-ink.png" alt="getkrane"><img class="th-d" src="/img/getkrane-lockup-white.png" alt=""><em class="tag soon">Coming soon</em></span>
           <h3>Your financial standing, in your pocket.</h3>
           <p class="muted">See it, build it and use it to unlock better terms everywhere krane works.</p>
-          <div class="get-stage"><figure class="art t-art2"><img src="/img/art/commuter.webp" alt="Illustration of a young woman checking her phone at a bus stop" loading="lazy" style="object-position:50% 25%"></figure>
+          <div class="get-stage"><figure class="art t-art2"><img src="/img/art/commuter.webp" alt="Photo of a young woman checking her phone at a bus stop" loading="lazy"></figure>
           <div class="phone" aria-hidden="true"><div class="sc">
             <small>Your standing</small>
             <div class="gauge"><svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#7B3FCE"/><stop offset="1" stop-color="#C7ABFF"/></linearGradient></defs><path d="M10 60 A50 50 0 0 1 110 60" stroke="rgba(255,255,255,.1)"/><path class="g" d="M10 60 A50 50 0 0 1 110 60"/></svg></div>
@@ -287,7 +290,7 @@
     <div class="wrap">
       <div class="co">
         <div class="tile rv" style="background:var(--card)">
-          <figure class="art co-art"><img src="/img/art/coop.webp" alt="Illustration of a drivers' cooperative meeting in Lagos" loading="lazy"></figure>
+          <figure class="art co-art"><img src="/img/art/coop.webp" alt="Photo of a drivers' cooperative meeting in Lagos" loading="lazy"></figure>
           <span class="eyebrow">Company</span>
           <div class="big">The rails for Africa's real economy.</div>
           <p class="muted" style="margin-top:16px">krane was founded in Lagos by product and engineering leaders from Nigeria's leading fintechs and banks. We're building the layer between Africa's real economy and its capital, with advisors from leading Nigerian banks, fintechs and investors.</p>
